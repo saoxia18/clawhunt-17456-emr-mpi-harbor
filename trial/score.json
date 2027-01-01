@@ -1,0 +1,9 @@
+{
+  "verify_exit_code": 1,
+  "tests_failed": 10,
+  "tests_passed": 1,
+  "tests_total": 11,
+  "log": "trial-verifier.log",
+  "reference_available": false,
+  "summary": "Partial answer-free attempt; failures retained without modifying tests."
+}

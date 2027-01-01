@@ -1,0 +1,38 @@
+name: verify
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reference, empty and mutation acceptance
+        run: |
+          bash solution/solve.sh
+          bash verify.sh
+          python -m pip install --require-hashes -r environment/requirements.lock
+          python scripts/verify_empty.py
+          python scripts/run_mutations.py
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply reference solution
+        run: bash solution/solve.sh
+      - name: Build image
+        run: docker build -t clawhunt-17456-emr-mpi -f environment/Dockerfile environment
+      - name: Run container and check seeded HTTP service
+        run: |
+          docker run -d --name emr-17456 -p 8000:8000 -e EMR_SEED_COUNT=120 clawhunt-17456-emr-mpi
+          curl --retry 40 --retry-delay 1 --retry-connrefused --fail http://127.0.0.1:8000/health
+          curl --fail http://127.0.0.1:8000/api/seed/summary
+      - name: Stop container
+        if: always()
+        run: docker rm -f emr-17456

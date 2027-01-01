@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "seed": {
+    "patients": 100,
+    "encounters": 1000,
+    "results": 100000,
+    "medication_orders": 100
+  },
+  "restart_seed_idempotent": true,
+  "backfill_http_calls": 100,
+  "final_state": {
+    "stage": "backfilling",
+    "epoch": 3,
+    "result_checkpoint": 100000,
+    "order_checkpoint": 100,
+    "clinical_events": 100100,
+    "audit_records": 100100
+  },
+  "duration_seconds": 55.397,
+  "server_log": "verification/full-scale/server.log"
+}

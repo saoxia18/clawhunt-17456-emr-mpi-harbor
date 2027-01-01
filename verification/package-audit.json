@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "required_files_present": true,
+    "no_symlinks": true,
+    "no_forbidden_files": true,
+    "solution_matches_applied_environment": true,
+    "tests_do_not_import_reference": true,
+    "no_test_detection_or_hardcoded_trial_keys": true,
+    "no_external_runtime_network": true,
+    "empty_submission_rejected": true,
+    "reference_all_tests_passed": true,
+    "all_mutants_killed": true,
+    "answer_free_trial_preceded_reference": true,
+    "three_clean_reproductions": true,
+    "full_scale_100k_verified": true,
+    "no_private_key_material": true
+  },
+  "required_files_missing": [],
+  "symlinks": [],
+  "forbidden_files": [],
+  "passed": true
+}

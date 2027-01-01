@@ -1,0 +1,20 @@
+{
+  "scale": {
+    "patients": 100,
+    "encounters": 1000,
+    "results": 100000,
+    "medication_orders": 100
+  },
+  "restart_seed_idempotent": true,
+  "stages": ["v1_only", "dual_write", "backfilling"],
+  "backfill_batch_size": 1000,
+  "backfill_http_calls": 100,
+  "duration_seconds": 55.397,
+  "final": {
+    "result_checkpoint": 100000,
+    "order_checkpoint": 100,
+    "clinical_events": 100100,
+    "audit_records": 100100
+  },
+  "evidence": "verification/full-scale/report.json"
+}

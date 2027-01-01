@@ -1,0 +1,33 @@
+{
+  "answer_free_trial": {
+    "reference_available": false,
+    "tests_passed": 1,
+    "tests_failed": 10,
+    "evidence": "trial/score.json"
+  },
+  "independent_reference_review": {
+    "tests_passed": 11,
+    "tests_failed": 0,
+    "evidence": "verification/reference-verifier.log"
+  },
+  "empty_submission": {
+    "tests_passed": 0,
+    "tests_failed": 11,
+    "rejected": true,
+    "evidence": "verification/empty-submission.log"
+  },
+  "mutation_strengthening": {
+    "initial_killed": 8,
+    "initial_total": 9,
+    "gap": "The verifier did not directly assert mapping of a pre-merge historical clinical event in the normal merge path.",
+    "change": "Added an independent SQLite assertion for the pre-merge event, without changing the correct implementation.",
+    "final_killed": 9,
+    "final_total": 9,
+    "evidence": "verification/mutation-report.json"
+  },
+  "clean_reproductions": 3,
+  "full_scale_results": 100000,
+  "full_scale_clinical_events": 100100,
+  "docker_local_execution": "unavailable: no Docker CLI or Docker Desktop on the production machine",
+  "cloud_ci_execution": "not claimed until a real successful run is recorded"
+}

@@ -1,0 +1,8 @@
+{
+  "exit_code": 1,
+  "rejected": true,
+  "failed_tests": 11,
+  "passed_tests": 0,
+  "log": "verification/empty-submission.log",
+  "note": "The original v1 application is the empty submission; independent tests and verifier integrity are unchanged."
+}

@@ -1,0 +1,10 @@
+{
+  "model_provider": "Moonshot AI",
+  "model_name": "Kimi Code",
+  "model_version": "current-session",
+  "reference_solution_available": false,
+  "reference_solution_read": false,
+  "token_usage": null,
+  "token_usage_note": "The current interactive model stream exposed no task-specific token usage record; not estimated.",
+  "trial_type": "answer-free model attempt before reference implementation"
+}

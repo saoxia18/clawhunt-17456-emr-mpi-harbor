@@ -1,0 +1,25 @@
+[task]
+name = "emr-mpi-clinical-event-migration"
+version = "1.0.0"
+description = "Original multi-site EMR migration from encounter records to versioned clinical events and MPI"
+domain = "medical-emr-migration"
+difficulty = "expert"
+
+[environment]
+type = "docker"
+dockerfile = "environment/Dockerfile"
+port = 8000
+startup_command = "/usr/local/bin/bootstrap.sh"
+
+[verifier]
+command = "bash verify.sh"
+reference = "solution/reference"
+reference_must_pass = true
+empty_must_fail = true
+
+[provenance]
+production_data = false
+external_credentials = false
+synthetic_result_count = 100000
+license = "MIT"
+data_license = "CC0-1.0"

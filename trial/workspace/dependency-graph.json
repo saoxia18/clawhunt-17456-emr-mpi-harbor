@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    {"id": "M0", "name": "v1 schema, seed and legacy contract"},
+    {"id": "M1", "name": "MPI and versioned event invariants"},
+    {"id": "M2", "name": "idempotent dual write and audit recovery"},
+    {"id": "M3", "name": "backfill and MPI merge/split recovery"},
+    {"id": "M4", "name": "cutover, rollback and legacy regression"},
+    {"id": "M5", "name": "independent verification, model trial and anti-cheat"}
+  ],
+  "edges": [
+    {"from": "M0", "to": "M1"},
+    {"from": "M1", "to": "M2"},
+    {"from": "M1", "to": "M3"},
+    {"from": "M2", "to": "M3"},
+    {"from": "M3", "to": "M4"},
+    {"from": "M2", "to": "M4"},
+    {"from": "M4", "to": "M5"}
+  ],
+  "checkpoints": {
+    "M0": "seed summary and legacy pagination",
+    "M1": "MPI-MERGE-01 and EMR-VERSION-03",
+    "M2": "EMR-DUAL-02 and audit recovery",
+    "M3": "EMR-BACKFILL-04 and merge crash recovery",
+    "M4": "EMR-CUTOVER-05 and EMR-REG-06",
+    "M5": "REF pass, EMPTY rejection, all mutants killed, trial and provenance"
+  }
+}

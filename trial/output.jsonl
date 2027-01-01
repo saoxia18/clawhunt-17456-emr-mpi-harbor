@@ -1,0 +1,2 @@
+{"role":"assistant","content":"先试做迁移状态机与 v2 查询入口，再运行判分确认缺口；不修改测试，不把未执行的功能写成通过。"}
+{"role":"assistant","content":"实现 POST /api/migration/stage、GET /api/migration/state、GET /api/v2/results/{key} 和恢复入口的初步版本。由于试做时间限制，双写、MPI、并发与崩溃恢复可能仍不完整，以实际 pytest 输出为准。"}
