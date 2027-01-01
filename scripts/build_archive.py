@@ -16,6 +16,10 @@ with tempfile.TemporaryDirectory(prefix="emr-archive-") as temporary:
     shutil.copy2(ROOT / "verification/initial-app/main.py", staging / "environment/app/main.py")
     shutil.copy2(ROOT / "verification/initial-app/database.py", staging / "environment/app/database.py")
     shutil.copy2(ROOT / "verification/initial-app/seed.py", staging / "environment/app/seed.py")
+    for relative in ("scripts/upload_and_submit.py", "verification/archive-report.json", "verification/archive-verifier.log"):
+        path = staging / relative
+        if path.exists():
+            path.unlink()
     for directory in staging.rglob(".venv"):
         shutil.rmtree(directory)
     names = sorted(str(path.relative_to(staging)) for path in staging.rglob("*") if path.is_file())
@@ -23,7 +27,7 @@ with tempfile.TemporaryDirectory(prefix="emr-archive-") as temporary:
     for relative in names:
         data = (staging / relative).read_bytes()
         manifest_rows.append({"path": relative, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
-    manifest = {"root": staging.name, "file_count": len(names), "files": manifest_rows, "initial_environment_restored": "@app.post(\"/api/migration/stage\")" not in (staging / "environment/app/main.py").read_text(), "reference_solution_present": (staging / "solution/reference/main.py").is_file(), "docker_execution_verified": False, "docker_note": "No Docker CLI/Desktop was available; cloud CI was not claimed."}
+    manifest = {"root": staging.name, "file_count": len(names), "files": manifest_rows, "initial_environment_restored": "@app.post(\"/api/migration/stage\")" not in (staging / "environment/app/main.py").read_text(), "reference_solution_present": (staging / "solution/reference/main.py").is_file(), "docker_execution_verified": False, "docker_note": "No local Docker CLI/Desktop was available on the authoring machine; see GitHub Actions for the cloud verification result."}
     manifest_bytes = json.dumps(manifest, indent=2) .encode()
     (OUT / "manifest.json").write_bytes(manifest_bytes)
     raw = io.BytesIO()

@@ -4,8 +4,8 @@
   "files": [
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 1207,
-      "sha256": "966e78e4107c3ece00dbf253451ecce5c22caf9801558bbc79b2adece08f1654"
+      "bytes": 1392,
+      "sha256": "bb59f4c5cba38cbee4923cc236c971aab2ceaf643c54240a75f24f29b222fe48"
     },
     {
       "path": "LICENSE",
@@ -94,8 +94,8 @@
     },
     {
       "path": "scripts/build_archive.py",
-      "bytes": 3313,
-      "sha256": "6bf5ddac89242d9173cb6515e1d20e5e025477dda1d29d5331aa6a974addd6f9"
+      "bytes": 3585,
+      "sha256": "8b94efeed664607adde9f55379856f6eeb7ac55b47a57cca0ff0a3ae9253b544"
     },
     {
       "path": "scripts/clean_reproduce.py",
@@ -421,5 +421,5 @@
   "initial_environment_restored": true,
   "reference_solution_present": true,
   "docker_execution_verified": false,
-  "docker_note": "No Docker CLI/Desktop was available; cloud CI was not claimed."
+  "docker_note": "No local Docker CLI/Desktop was available on the authoring machine; see GitHub Actions for the cloud verification result."
 }
