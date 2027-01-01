@@ -31,8 +31,11 @@ jobs:
       - name: Run container and check seeded HTTP service
         run: |
           docker run -d --name emr-17456 -p 8000:8000 -e EMR_SEED_COUNT=120 clawhunt-17456-emr-mpi
-          curl --retry 40 --retry-delay 1 --retry-connrefused --fail http://127.0.0.1:8000/health
-          curl --fail http://127.0.0.1:8000/api/seed/summary
+          curl --retry 40 --retry-delay 1 --retry-connrefused --retry-all-errors --fail http://127.0.0.1:8000/health
+          curl --retry 10 --retry-delay 1 --retry-connrefused --retry-all-errors --fail http://127.0.0.1:8000/api/seed/summary
+      - name: Inspect container on failure
+        if: failure()
+        run: docker logs emr-17456
       - name: Stop container
         if: always()
         run: docker rm -f emr-17456
